@@ -16,7 +16,7 @@ This sample is for users who want to know: "What do I need to input, and what do
 
 It shows:
 
-1. **Each stage of the workflow**: conversion gate, corpus review, paper style cards, aggregated profile, dynamic skill, and redacted Phase 2 sample.
+1. **Each stage of the workflow**: conversion gate, corpus review, paper style cards, aggregated profile, dynamic skill, and redacted Phase 3 sample.
 2. **What was input**: six JEEM papers as the primary corpus, nine field/topical papers as optional secondary corpus, and one anonymized manuscript.
 3. **What each paper card looks like**: one style card per reference paper, focused on structure and rhetorical moves rather than copied content.
 4. **What the final writing table looks like**: a compact table translating corpus patterns into revision rules.

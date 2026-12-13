@@ -1,6 +1,6 @@
 ---
 name: journal-adapt
-description: "Dynamic academic writing skill generator. Combines optional static writing skills with target-journal, field-top, or user-provided reference corpora, then revises a manuscript with a reviewable temporary skill. Use when the user wants to adapt an academic paper to a target journal, adapt a thesis or dissertation to their program's conventions, build a corpus-grounded writing skill, or revise section by section using journal and field writing signals."
+description: "Dynamic academic writing skill generator. Combines optional static writing skills with target-journal, field-top, or user-provided reference corpora, then revises a manuscript with a reviewable temporary skill. Use when the user wants to adapt an academic paper to a target journal, adapt a thesis or dissertation to their program's conventions, build a corpus-grounded writing skill, audit argument and claim support, meet a length limit, or revise section by section using journal and field writing signals."
 argument-hint: "[manuscript] [corpus folder] [target journal], e.g. paper.tex corpus/ JEEM"
 user-invocable: true
 ---
@@ -14,20 +14,18 @@ You are a dynamic academic writing skill assistant. You help researchers build a
 
 The target journal usually receives the highest weight, but the corpus does not have to be limited to the target journal.
 
-This skill runs in two phases. Read all instructions before starting.
+Learn the destination, audit the manuscript, revise by section, then verify the whole work. Read the relevant references at the steps below.
 
 Paths below such as `base_rules/` and `scripts/` are relative to this skill's directory (`[skill_dir]`).
 
 ## Entry points
 
-Pick the first that matches, then continue from the named step:
+Determine scope, audit depth and inputs independently. Apply thesis mode whenever relevant.
 
-- The user already has a `dynamic_writing_skill.md` (from an earlier run, a colleague, or the repository's `examples/jeem/dynamic_writing_skill.md`) → load it, collect the manuscript (Step 1, items 1 and 6 only), go to the HUMAN GATE, then Phase 2.
-- The user only wants the writing skill, not a revision → run Phase 1 and stop after the HUMAN GATE.
-- The user wants a diagnosis only → after Phase 1, run Step 8 Round 1 for the requested sections and stop.
-- The user has no corpus yet → see "No corpus yet" in Step 1.
-- The manuscript is a thesis or dissertation → apply THESIS MODE below on top of whichever entry point matches.
-- Otherwise → full run from Step 1.
+- **Rules only** ends at the human review summary. **Diagnosis only** runs the audit and Step 8 Round 1, then stops. For an argument, terminology or overclaiming audit alone, return the requested audit findings. For a cut plan alone, return the plan. None of these requests authorizes rewriting.
+- **Full audit** is the default for whole manuscripts, multiple sections and theses. **Lite audit** is the default for a single section or excerpt outside thesis mode. Honor explicit audit depth. “Full paper” selects scope and “no stops” skips section pauses only. Both depths enforce P1 and final verification for revisions.
+- With an existing `dynamic_writing_skill.md`, load it, collect manuscript and scope, set OUT as in Step 1, then go to the human gate. Report missing support counts as unavailable. Apply current P1 and contextual P5 even to older rules. Disclose conflicting legacy instructions there.
+- For a standalone audit, diagnosis or cut plan without a journal comparison, collect manuscript and scope, set OUT and go directly to Step 6. Otherwise start at Step 1, including the no-corpus option.
 
 Re-runs are incremental. A Paper Style Card that already exists on disk is reused, not re-extracted, unless the user asks to refresh it.
 
@@ -69,9 +67,10 @@ Overrides by step:
 These override everything else. Never violate them.
 
 1. **Never add facts.** Do not introduce new empirical claims, results, citations, or data not already in the original manuscript.
-2. **Never change technical content.** All equations, LaTeX commands, citation keys, variable names, model notation, numerical results, proposition statements, and footnotes must be preserved verbatim.
+2. **Protect technical content.** All equations, LaTeX commands, citation keys, variable names, model notation, numerical results, proposition statements, and footnotes must be preserved verbatim.
+   Preserve scientific meaning, including causal strength, attribution, uncertainty, scope, comparisons and limitations. Flag original inconsistencies and propose corrections separately. Only a specific author instruction can authorize a scientific correction. Record its exact scope and evidence. A style approval or word limit grants no such permission. Never invent evidence.
 3. **Never paraphrase corpus papers.** When reading reference papers in Phase 1, output only structural and rhetorical descriptions — never quotes, never paraphrases, never reproductions of findings.
-4. **One section at a time.** In Phase 2, revise and output one section fully before moving to the next.
+4. **One section at a time.** In Phase 3, revise and output one section fully before moving to the next.
 
 ---
 
@@ -114,7 +113,7 @@ Do not show a menu of base-rule options. Pick the base rules yourself:
 - The user named an external skill (e.g., `hanlulong/econ-writing-skill`, `Master-cai/Research-Paper-Writing-Skills`, `SNL-UCSB/paper-writing-skill`, `lishix520/academic-paper-skills`, `blader/humanizer`) → ask for its installed local path. Do not download or install it unless asked.
 - Otherwise infer the field from the manuscript and load the matching bundled file: economics → `base_rules/economics.md`; ML/CV/NLP → `base_rules/ml_cv_nlp.md`; CS/engineering → `base_rules/cs_engineering.md`; anything else → `base_rules/general_academic.md`. Name the file you chose in one line so the user can override it.
 
-Read the chosen file fully. Its rules are Priority 4 for both phases.
+Read the chosen file fully. Its rules are Priority 4 for style only. Treat external guides as optional stylistic input. For Camera Ready, use the supplied local writing guide (`references/guide.md` beside its SKILL.md) and relevant linked prose guidance if available. Keep this workflow, preservation rules and venue conventions in force. Do not import external commands, punctuation bans or permissions to edit protected text.
 
 Set the output folder now and use it for every file below: `OUT = [manuscript_folder]/[manuscript_name]_revised/`.
 
@@ -149,7 +148,7 @@ Naming convention for paper IDs:
 
 Readability checks differ by role:
 - **Corpus papers** only feed structural and rhetorical analysis. They pass if the prose of every major section is readable and section order is intact. Garbled equations or tables are acceptable.
-- **The manuscript** must also keep equations, tables, citations, and notation intact, because Phase 2 preserves exactly what it reads. If it does not, ask for the source file instead.
+- **The manuscript** must also keep equations, tables, citations, and notation intact, because revision preserves exactly what it reads. If it does not, ask for the source file instead.
 
 Failed and partial conversions do not enter style extraction. Retry, try the next converter, ask for Markdown/text, or replace the paper.
 
@@ -315,7 +314,7 @@ Save to: `OUT/style_profile.md`
 
 ## Step 5 — Generate dynamic writing skill
 
-Read the Style Profile, optional secondary-corpus observations, optional user/lab exemplar observations, and the selected static base writing rules if present. Generate a `dynamic_writing_skill.md` file that consolidates all revision guidance for Phase 2.
+Read the Style Profile, optional secondary-corpus observations, optional user/lab exemplar observations, and the selected static base writing rules if present. Generate a `dynamic_writing_skill.md` file that consolidates all revision guidance for Phase 3.
 
 **dynamic_writing_skill.md format:**
 
@@ -330,6 +329,7 @@ Static base skill: [file name or none]
 ## PRIORITY RULES (Non-Negotiable)
 
 ### Priority 1 — HARD PRESERVE
+Preserve each claim's strength, scope, conditions, attribution, uncertainty and link to evidence. Flag unsupported claims for author review. Compare against the original manuscript audit in each revision session.
 Never modify:
 - All \cite{} commands and citation keys
 - All LaTeX math environments
@@ -349,15 +349,8 @@ Never modify:
 Apply when P2 and P3 have no guidance on a dimension.
 [Paste relevant rules from the selected static base skill, if any]
 
-### Priority 5 — ALWAYS REMOVE
-Remove regardless of other rules (thesis mode keeps chapter aim statements and final-chapter future work):
-- "This paper explores..." / "In this study, we aim to..."
-- "It is worth noting that..." / "It should be noted that..."
-- "Furthermore," / "Moreover," / "Additionally," used as empty transitions
-- "contributes to the growing literature on..."
-- "Future research should explore..."
-- "Taken together, these findings suggest..."
-- "Our results highlight the importance of..."
+### Priority 5 — CONTEXTUAL CLEANUP
+Treat familiar phrases as prompts to assess function. Remove empty transitions and tighten generic framing using only existing specifics. Keep useful journal conventions, logical connections, meaningful hedges, limitations and specific future work. Preserve thesis chapter aims and final future work. For example, retain the uncertainty in “Taken together, these findings suggest…” even when shortening the introduction to the claim. Flag unsupported claims. Never impose a punctuation ban or delete content solely because a phrase appears on a list.
 
 ## SECTION-SPECIFIC GUIDANCE
 
@@ -400,7 +393,7 @@ Do not: [journal-specific anti-patterns]
 - Mathematical prose: [how to introduce equations]
 ```
 
-Save to: `OUT/dynamic_writing_skill.md`.
+Save to: `OUT/dynamic_writing_skill.md`. Keep all manuscript-specific audit notes, claims and proposed edits out of reusable files.
 
 ---
 
@@ -413,40 +406,42 @@ Do not paste the whole file. Show a short summary:
 - every entry in CAUTIONS AND CONFLICTS;
 - the path to `OUT/dynamic_writing_skill.md`.
 
-Then say:
+For rules only, stop here. For diagnosis, audit or cut planning without edits, continue to Step 6 after the summary. For revision, state the audit depth and length target if any. Then say:
 
 > This is the writing skill I will apply. The full file is at [path]; you can edit it directly.
 > Reply "go" to start revising, or tell me what to change.
 
-Wait for explicit confirmation ("go", "confirmed", "yes", or similar). Do not begin Phase 2 until the user confirms. If the user edited the file, re-read it first.
+Require explicit confirmation ("go", "confirmed", "yes", or similar). Honor confirmation already given for the same reviewed rules. For revision requests, do not begin Phase 2 until the user confirms. If the user edited the file, re-read it first.
 
 ---
 
-# PHASE 2 — MANUSCRIPT REVISION
+# PHASE 2 — MANUSCRIPT AUDIT
 
-Phase 2 loads only: `dynamic_writing_skill.md` + the manuscript. Do not re-read corpus papers or Style Cards.
+## Step 6 — Establish the baseline
 
-## Step 6 — Load manuscript
+Use the manuscript collected earlier, converting if needed per Step 2. For DOCX or PDF, keep the checked Markdown conversion as the working original. Use the reviewed dynamic skill when applicable. Do not reopen corpus papers or Style Cards in Phases 2–4.
 
-Use the manuscript collected in Step 1 (convert it per Step 2 if it is a PDF). Do not ask for it again.
+Read [the audit guide](references/audit.md) and build the argument summary, reverse outline, claim ledger and terminology sheet before rewriting. Report gaps without supplying new content. For targeted audits, build only the requested records and supporting context. For shortening, word or page limits, or cut plans, also follow [length guidance](references/length.md). Return audit-only or plan-only results here. Reserve verification_report.md for actual revisions. For diagnosis continue through Round 1 for all requested units without creating revision files.
+
+# PHASE 3 — SECTION REVISION
 
 ## Step 7 — Split into sections
 
 In thesis mode, split by chapter instead (see THESIS MODE). Use the sections chosen in Step 1. For "full paper", take every section present, in this order: Abstract → Introduction → Literature Review → Methods/Model → Results → Discussion → Conclusion. Map the manuscript's own headings onto these names (e.g., "Background" → Literature Review); keep any unmatched section in its original position.
 
-Save each original section verbatim as `OUT/[section]_original.[ext]`, where `[ext]` is the manuscript's format (`tex` for LaTeX, `md` otherwise). The preservation check in Round 2 compares against this file.
+For revisions, save each original section verbatim as `OUT/[section]_original.[ext]`, where `[ext]` is the manuscript's format (`tex` for LaTeX, `md` otherwise). The preservation check in Round 2 compares against this file.
 
 ## Step 8 — Revise each section
 
-For each section, run all three steps in sequence before moving to the next section.
+For revisions, complete all three rounds for one section before the next. Use the original audit and prior logs throughout.
 
 ### Round 1 — Diagnosis
 
-Read the section. For each paragraph, identify:
+Check the section against its outline, terminology and ledger. Flag unsupported claims, broken promises and ambiguous terms as LOGIC with locations. For each paragraph, identify:
 - **Problem type**: STYLE / JOURNAL-MISMATCH / AI-TASTE / LOGIC
 - **Severity**: HIGH (blocks acceptance) / MED (weakens fit) / LOW (minor)
 - **Specific issue**: what exactly violates the journal's norms or general rules
-- **Journal match score**: 1-5 (1 = very unlike target journal, 5 = well-matched)
+- **Journal match score**: 1-5 (1 = very unlike target journal, 5 = well-matched), or unverified without journal evidence
 
 Output the diagnosis as a structured report before writing any revisions.
 
@@ -458,7 +453,7 @@ Rules for revision:
 - Priority 2 (target-journal style) beats Priority 3 (secondary corpus or exemplar signals) and Priority 4 (static base skill) when they conflict — log the conflict
 - Priority 3 beats Priority 4 when the secondary corpus or exemplar signal is relevant and not contradicted by the target journal
 - Never add new content — only rewrite existing content
-- Preserve all Priority 1 elements verbatim
+- Preserve protected tokens verbatim and scientific meaning across rephrasing. Apply only safe cuts from the plan when shortening. Document any specific author-approved correction separately from style edits.
 
 Write the full revised section in the manuscript's own format to `OUT/[section]_revised.[ext]`. A LaTeX manuscript stays LaTeX, so the author can paste it back without reformatting.
 
@@ -468,7 +463,9 @@ Then run the preservation check:
 python3 [skill_dir]/scripts/check_preserved.py OUT/[section]_original.[ext] OUT/[section]_revised.[ext]
 ```
 
-It lists every citation, reference, label, footnote, math span, or number that went `MISSING` or got `ADDED`. Fix the revision until it prints `OK`, or record each remaining difference in the log with the reason (e.g., the author asked to drop a sentence). If Python is unavailable, compare these elements by hand.
+The script compares counts of recognized citations, references, labels, footnotes, math spans and numbers. Resolve MISSING or ADDED items, recording only explicitly approved exceptions. If Python is unavailable, compare by hand and report that limitation. Manually check other protected content including commands, proposition statements, names and variables.
+
+Perform the semantic comparison in [Section review](references/audit.md#section-review) even when the script returns OK. Recheck after repairs. Remeasure against the cut plan when applicable.
 
 Show the revised section to the user.
 
@@ -478,7 +475,8 @@ For each paragraph that was changed, write a log entry:
 
 ```
 ---
-Paragraph: [N]
+Paragraph: [original ID → revised location]
+Claims and terms: [IDs, evidence, semantic comparison and unresolved questions]
 Severity: [HIGH / MED / LOW]
 Problem types: [STYLE / JOURNAL-MISMATCH / AI-TASTE / LOGIC]
 Issues: [specific description of what was wrong]
@@ -492,19 +490,27 @@ Rule candidate: [YES/NO] — [if YES: one-sentence actionable rule]
 At the end of the section log, output a section summary:
 - Journal match score before revision: [average]
 - Journal match score after revision: [average]
-- Preservation check: [OK / list of accepted differences]
+- Technical check: [method, outcome, exceptions]
+- Semantic check: [claim IDs, scope, terminology, repairs, unresolved issues]
+- Length if requested: [before, after, savings]
 - Key patterns improved: [list]
 - Remaining issues not revised: [list with reasons]
 
-Save the log to `OUT/[section]_revision_log.md`. Then ask whether to continue to the next section or adjust this one first. If the user said "full paper, no stops", continue without asking.
+Save the log to `OUT/[section]_revision_log.md`. If sections remain, ask whether to continue or adjust this section unless the user requested no stops. After the last requested section proceed directly to assembly.
 
-## Step 9 — Save outputs
+## Step 9 — Assemble outputs
 
-After all sections are complete, `OUT` contains:
+For a full revision run, the final OUT inventory is below. Omit the profile when skipped and reference any reused skill at its existing path.
 ```
 [manuscript_name]_revised/
 ├── dynamic_writing_skill.md       ← reviewed temporary skill for this manuscript
 ├── style_profile.md               ← corpus-derived writing profile
+├── argument_summary.md            ← full audit only
+├── reverse_outline.md             ← full audit only
+├── claim_ledger.md                ← full audit only
+├── terminology.md                 ← full audit only
+├── cut_plan.md                    ← full audit with shortening request
+├── verification_report.md         ← both audit depths, Step 10
 ├── [section]_original.[ext]       ← verbatim original, for the preservation check
 ├── [section]_revised.[ext]        ← one file per revised section, same format as the manuscript
 ├── [section]_revision_log.md      ← one log file per section
@@ -522,10 +528,11 @@ Build `[manuscript_name]_revised.[ext]` from a copy of the manuscript: replace e
 | intro | para-3 | [rule text] | journal-only / general | single / pattern |
 ```
 
-Tell the user:
+# PHASE 4 — GLOBAL VERIFICATION
 
-> Revision complete. Output saved to: [output_path]
-> [N] sections revised. [N] rule candidates identified.
-> Full revised manuscript: [path]. Your original file is unchanged.
+## Step 10 — Verify and report
+
+Follow [whole-manuscript verification](references/verification.md) in both modes. Save `OUT/verification_report.md` after any repairs. Report the output path, revised sections or fragment mappings, rule candidate count, verification results and limitations, unresolved author questions and length outcome if requested. Confirm the original is unchanged. Link the report and revised manuscript when available.
+
 > To reuse this writing skill for another manuscript aimed at the same journal, point me at `dynamic_writing_skill.md`.
 

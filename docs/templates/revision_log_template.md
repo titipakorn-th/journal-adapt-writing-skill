@@ -115,6 +115,12 @@ List all rule candidates identified in this section's entries:
 
 ## SECTION SUMMARY
 
+- Original paragraph IDs and revised locations [mapping]
+- Technical preservation [method, results, exceptions]
+- Semantic preservation [claim IDs, evidence, scope, terminology, repairs]
+- Length when requested [before, after, remaining budget]
+- Questions for the author [location and evidence]
+
 **Journal match score — before revision:** [average of original scores]  
 **Journal match score — after revision:** [average of revised scores]  
 

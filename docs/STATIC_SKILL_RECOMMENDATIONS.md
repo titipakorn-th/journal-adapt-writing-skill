@@ -16,6 +16,7 @@ Last checked: 2026-05-15.
 | ML / CV / NLP paper | `Master-cai/Research-Paper-Writing-Skills` |
 | CS systems / networking / ML-style paper | `SNL-UCSB/paper-writing-skill` |
 | Philosophy or interdisciplinary paper | `lishix520/academic-paper-skills` |
+| Academic clarity and prose conventions | `alstonlo/camera-ready` |
 | Generic AI-writing cleanup | `blader/humanizer` |
 | Advisor or lab has strong preferences | Fork or write your own static skill |
 
@@ -31,6 +32,7 @@ When unsure, use a general cleanup skill, bring your own writing guide, or skip 
 | [Research-Paper-Writing-Skills](https://github.com/Master-cai/Research-Paper-Writing-Skills) | `Master-cai`; curated from Prof. Peng Sida's open notes | ML / CV / NLP paper writing | Abstract, introduction, method, experiments, conclusion, and self-review for ML-style papers | Includes Codex, Claude Code, and Gemini installation notes. |
 | [paper-writing-skill](https://github.com/SNL-UCSB/paper-writing-skill) | SNL-UCSB / Arpit Gupta | Research paper writing, especially CS systems/networking and ML-adjacent papers | Structured pipeline: brainstorm, draft, evaluate, write, compress | MIT licensed; designed to be customized for an advisor or group. |
 | [academic-paper-skills](https://github.com/lishix520/academic-paper-skills) | Li Shixiong (`lishix520`) | Philosophy and interdisciplinary academic papers | Planning and composing papers with quality gates and reviewer simulation | Provides separate strategist and composer skills. |
+| [Camera Ready](https://github.com/alstonlo/camera-ready) | alstonlo | Academic editing | Optional prose guidance | Supply its local `references/guide.md`. Journal rules and scientific preservation take precedence. |
 | [humanizer](https://github.com/blader/humanizer) | `blader` | Generic AI-writing cleanup | Removing AI-generated writing patterns while preserving meaning and tone | High-visibility general writing skill; useful as a cleanup-oriented static layer, not a substitute for field logic. |
 
 ---

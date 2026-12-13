@@ -24,7 +24,7 @@ Never change:
 
 - citations or citation keys;
 - equations, labels, references, notation, and variables;
-- numerical results;
+- numerical results, claim strength, scope, attribution and uncertainty;
 - assumptions, propositions, lemmas, and corollaries;
 - author-defined terminology;
 - model objects or empirical objects.
@@ -61,13 +61,12 @@ Recommended fallback behavior:
 - avoid generic novelty claims;
 - define the economic environment before formal derivation.
 
-### P5 — Cleanup
+### P5 — Contextual cleanup
 
-Remove:
+Keep meaningful qualifications and useful conventions. Flag unsupported broad policy claims for author review. Tighten only where empty or redundant.
 
 - empty transitions;
 - generic contribution statements;
-- unsupported broad policy claims;
 - AI-flavored emphasis that does not name a mechanism.
 
 ---

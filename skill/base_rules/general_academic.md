@@ -2,7 +2,7 @@
 
 Version: 1.0
 Scope: Fallback rules for any academic discipline not covered by a specific base rules file.
-Apply these as P3 defaults. Journal-specific rules (P2) always override.
+Apply these as P4 defaults. Journal-specific rules (P2) always override.
 
 ---
 
@@ -97,7 +97,9 @@ Do not:
 
 ---
 
-## Anti-Pattern List (always remove)
+## Phrases to review in context
+
+Tighten empty wording only. Keep meaningful qualifications, logical connections and useful venue conventions. Flag overclaims without changing their substance.
 
 ```
 "This paper explores..."

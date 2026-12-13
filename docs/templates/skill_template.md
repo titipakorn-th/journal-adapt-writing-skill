@@ -19,7 +19,7 @@ conversion_summary: [N converted and checked / N retried / N replaced]
 static_base_skill: [base_rules/economics.md / custom file / none]
 generated_from: style_profile_[DATE].md
 created_date: [DATE]
-priority_version: 1
+priority_version: 2
 status: [active / superseded]
 ```
 
@@ -30,6 +30,8 @@ status: [active / superseded]
 These rules override everything else. Apply in order.
 
 ### Priority 1 — HARD PRESERVE (never touch)
+
+Preserve claim strength, scope, attribution, evidence links and uncertainty against the manuscript audit. Flag inconsistencies for the author.
 
 The following elements must be preserved verbatim in all revisions:
 - All `\cite{}` commands and citation keys
@@ -54,9 +56,9 @@ Apply high-quality field, topic-similar, user, advisor, or lab patterns from opt
 
 Apply the selected static base skill when P2 and P3 have no guidance on a dimension.
 
-### Priority 5 — ALWAYS REMOVE (anti-patterns)
+### Priority 5 — CONTEXTUAL CLEANUP
 
-Remove these regardless of other rules:
+Review these in context. Tighten only empty phrasing. Keep useful venue conventions, meaningful hedges, limitations and specific future work.
 - AI-taste openers: "This paper explores...", "In this study, we...", "It is worth noting that..."
 - Generic contributions: "contributes to the literature on X by..."
 - Hollow transitions: "Furthermore", "Additionally", "Moreover" used without logical function
@@ -92,7 +94,7 @@ DO NOT LOAD:
   Any file from 01_corpus/ or 02_journal_style/
 ```
 
-This keeps each revision session context small: Part 1 + one Part 2 block + the section text.
+Also consult the current manuscript audit and supporting passages. Keep those records separate from this reusable template.
 
 ---
 
@@ -315,7 +317,8 @@ Before submitting a revised section, verify:
 □ No new empirical claims added
 □ Contribution format matches journal preference
 □ Hook type matches journal preference
-□ Hedging level calibrated to journal norm
+□ Strength, uncertainty, scope and attribution checked against the original ledger
+□ Terminology and paragraph roles checked
 □ Anti-AI-taste pass completed
 □ Cautions and conflicts checked by human reviewer
 □ Conflict resolutions applied per Part 3 table

@@ -153,6 +153,10 @@ The user reviews the dynamic skill before manuscript revision begins.
 
 ---
 
+## Manuscript audit
+
+After review, follow [the audit guide](../skill/references/audit.md). Full mode saves argument_summary.md, reverse_outline.md, claim_ledger.md and terminology.md. Lite keeps scoped notes in context. For shortening requests use [the cut plan](../skill/references/length.md). Audit-only and plan-only requests end before revision.
+
 ## Module E — Manuscript Revision
 
 **Purpose:** revise one manuscript section at a time.
@@ -160,13 +164,13 @@ The user reviews the dynamic skill before manuscript revision begins.
 ### Inputs
 
 - `dynamic_writing_skill.md`;
-- current manuscript section;
+- current section and original manuscript audit with supporting passages;
 - optional previous revision logs.
 
 ### Rounds
 
 1. Diagnosis: identify style, logic, journal-fit, and AI-taste problems.
-2. Revision: rewrite while preserving all P1 elements.
+2. Revise, compare token counts and verify semantic preservation against the original ledger.
 3. Revision log: explain what changed, which rules applied, and what was preserved.
 
 ### Output
@@ -175,12 +179,17 @@ The user reviews the dynamic skill before manuscript revision begins.
 [manuscript_name]_revised/
 ├── dynamic_writing_skill.md
 ├── style_profile.md
+├── verification_report.md
 ├── [section]_revised.[ext]
 ├── [section]_revision_log.md
 └── revision_summary.md
 ```
 
 ---
+
+## Global verification
+
+After assembly follow [the verification guide](../skill/references/verification.md). Separate mechanical results from editorial judgments, identify unavailable evidence and report unresolved questions in both modes.
 
 ## Module F — Rule Reuse
 

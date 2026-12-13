@@ -7,8 +7,9 @@ journal-adapt builds a **dynamic academic writing skill** from:
 1. an optional static base writing skill,
 2. a primary target-journal corpus,
 3. optional field-top or topic-similar reference papers,
-4. optional user/lab exemplars,
-5. the manuscript section being revised.
+4. optional user/lab exemplars.
+
+Audit the manuscript separately after rule review. Single sections default to lite in-context notes. Multiple sections, whole papers and theses default to full records. Both modes check meaning and verify the final revision.
 
 The generated rules are reviewable before any manuscript revision starts.
 
@@ -48,6 +49,10 @@ base_rules/
 ├── ml_cv_nlp.md
 ├── cs_engineering.md
 └── general_academic.md
+references/
+├── audit.md
+├── length.md
+└── verification.md
 scripts/
 └── check_preserved.py   # flags citations, refs, math, footnotes, numbers lost or added in a revision
 ```
@@ -66,6 +71,10 @@ The skill writes Markdown outputs next to the manuscript:
 [manuscript_name]_revised/
 ├── dynamic_writing_skill.md
 ├── style_profile.md
+├── argument_summary.md, reverse_outline.md   # full audit
+├── claim_ledger.md, terminology.md           # full audit
+├── cut_plan.md                              # full with shortening
+├── verification_report.md                   # both modes
 ├── [section]_original.[ext]
 ├── [section]_revised.[ext]
 ├── [section]_revision_log.md
