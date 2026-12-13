@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Check that a revised section kept every protected token of the original.
 
-Protected: citations, cross-references, labels, footnotes, math, and numbers.
+Compare token counts for citations, cross-references, labels, footnotes, math and
+numbers. A match does not verify claim meaning, ordering or evidence.
 Usage: python3 check_preserved.py ORIGINAL REVISED   (exit 1 on any difference)
        python3 check_preserved.py --selftest
 """
@@ -42,10 +43,13 @@ def protected_tokens(text):
         if s >= last_end:
             kept.append((s, e))
             last_end = e
+    # Scan only the gaps between spans, even for book-length manuscripts.
+    cursor = 0
     for s, e in kept:
+        tokens.update(NUMBER.findall(text[cursor:s]))
         tokens[" ".join(text[s:e].split())] += 1
-    rest = "".join(" " if any(s <= i < e for s, e in kept) else ch for i, ch in enumerate(text))
-    tokens.update(NUMBER.findall(rest))
+        cursor = e
+    tokens.update(NUMBER.findall(text[cursor:]))
     return tokens
 
 
@@ -68,6 +72,9 @@ def _selftest():
     assert missing == Counter({r"$\tau_t$": 1}), "math edit caught"
     missing, added = diff("Results [@doe2021] show 3 effects.", "Results [@doe2021] show three effects.")
     assert missing == Counter({"3": 1}) and not added, "markdown cite kept, spelled-out number flagged"
+    assert protected_tokens("1 $x$2 [@a] 3 $x$ 3") == Counter(
+        {"1": 1, "$x$": 2, "2": 1, "[@a]": 1, "3": 2}
+    ), "count gaps and repeated tokens across the whole file"
     print("selftest ok")
 
 
@@ -88,7 +95,7 @@ def main(argv):
             print(f"{label} x{n}: {tok}")
     if missing or added:
         return 1
-    print("OK: all protected tokens preserved")
+    print("OK: recognized token counts match. Check meaning and attribution separately.")
     return 0
 
 

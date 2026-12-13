@@ -24,9 +24,11 @@ Layer 3: Dynamic Skill Layer
   Section-specific revision guidance
 
 Layer 4: Manuscript Revision Layer
+  Manuscript audit
   Diagnosis
   Section-by-section revision
   Revision log
+  Whole-manuscript verification
 ```
 
 The static layer is reusable. The dynamic layer is generated for one writing destination and one manuscript context.
@@ -43,14 +45,15 @@ flowchart TD
     U[User or Lab Exemplars\noptional] --> D
     D --> E
     E --> F[Human Review Gate]
-    F --> G[Manuscript Section]
+    F --> G[Manuscript Audit]
     G --> H[Diagnosis]
     H --> I[Revision]
     I --> J[Revision Log]
     J --> K[Revision Summary]
+    K --> L[Global Verification]
 ```
 
-Phase 1 produces the dynamic writing skill. Phase 2 uses only that skill and the manuscript section being revised.
+Phase 1 learns the venue. Phase 2 records the original argument, paragraph roles, claims and terminology. Phase 3 revises each section against that baseline. Phase 4 verifies the assembled work.
 
 ---
 
@@ -83,8 +86,8 @@ P3 Secondary Corpus / Exemplar Signals
 P4 Static Base Skill Rules
   Optional discipline, lab, or general writing rules.
 
-P5 Cleanup Rules
-  Anti-AI phrasing, hollow transitions, generic contributions, and unsupported overclaims.
+P5 Contextual Cleanup
+  Tighten empty prose. Preserve functional hedges and flag overclaims.
 ```
 
 P1 always wins. P2 usually beats P3 and P4. P3 beats P4 only when the secondary corpus or exemplar signal is relevant and not contradicted by the target journal.
@@ -129,12 +132,12 @@ The corpus teaches writing structure, not content.
 
 ---
 
-## 7. Why Phase 2 Does Not Re-read the Corpus
+## 7. Separating manuscript and journal records
 
-Once the dynamic writing skill is generated and reviewed, Phase 2 should load only:
+After review, Phases 2–4 use the following inputs as needed.
 
 1. the dynamic writing skill,
-2. the manuscript section,
-3. the relevant revision log template.
+2. the original manuscript, including related sections and evidence,
+3. manuscript-specific audit records, revision logs and revised text.
 
 This keeps the context small and prevents the revision step from copying or paraphrasing corpus papers.

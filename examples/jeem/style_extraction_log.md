@@ -49,4 +49,4 @@ This log records what was extracted and what was intentionally excluded from the
 3. Aggregate cards into style profile.
 4. Translate profile into writing-pattern table.
 5. Generate dynamic writing skill.
-6. Run redacted Phase 2 sample.
+6. Run redacted Phase 3 sample.

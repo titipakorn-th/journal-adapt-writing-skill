@@ -88,9 +88,9 @@ See: [`dynamic_writing_skill.md`](dynamic_writing_skill.md).
 
 ---
 
-## Stage 6. Redacted Phase 2 Sample
+## Stage 6. Redacted Phase 3 Sample
 
-The public example includes only sanitized placeholders for Phase 2:
+The public example includes only sanitized placeholders for Phase 3:
 
 - [`section_diagnosis_sample.md`](section_diagnosis_sample.md)
 - [`section_revision_sample.md`](section_revision_sample.md)

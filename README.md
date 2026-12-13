@@ -30,8 +30,10 @@ flowchart TD
     U[User / Lab Exemplars\noptional] --> D
     D --> E
     E --> F[Human Review]
-    F --> G[Section Revision]
+    F --> A1[Manuscript Audit]
+    A1 --> G[Section Revision]
     G --> H[Revision Log]
+    H --> I[Whole-manuscript Verification]
 
     style E fill:#e8f5e9,stroke:#4caf50
     style F fill:#f5f0e8,stroke:#999
@@ -47,6 +49,7 @@ The static layer is optional. You can choose an existing open-source skill, brin
 | ML / CV / NLP writing | Research paper writing for ML-style papers | [Master-cai/Research-Paper-Writing-Skills](https://github.com/Master-cai/Research-Paper-Writing-Skills) |
 | CS / research paper writing | Research paper pipeline for CS systems, networking, and ML-adjacent papers | [SNL-UCSB/paper-writing-skill](https://github.com/SNL-UCSB/paper-writing-skill) |
 | Philosophy / interdisciplinary writing | Academic paper planning and composition | [lishix520/academic-paper-skills](https://github.com/lishix520/academic-paper-skills) |
+| Academic prose and clarity | Optional prose conventions | [alstonlo/camera-ready](https://github.com/alstonlo/camera-ready) |
 | General AI-writing cleanup | Generic AI-writing cleanup / humanizing constraints | [blader/humanizer](https://github.com/blader/humanizer) |
 
 More details: [Static Skill Recommendations](docs/STATIC_SKILL_RECOMMENDATIONS.md).
@@ -76,11 +79,11 @@ The target journal usually has the highest priority. Optional secondary papers a
 
 | Priority | Source | Rule |
 |----------|--------|------|
-| P1 | Hard constraints | Preserve facts, citations, equations, notation, numerical results, labels, and author-defined terminology. |
+| P1 | Hard constraints | Preserve claim strength, scope, attribution, uncertainty, facts, citations, equations, notation, numerical results, labels, and author-defined terminology. |
 | P2 | Target journal corpus | Follow reviewed target-journal patterns. |
 | P3 | Secondary corpus and exemplars | Use high-quality field patterns or user/lab preferences when target-journal evidence is absent or weak. |
 | P4 | Static base skill | Apply discipline or general writing rules when corpus signals do not decide. |
-| P5 | Cleanup rules | Remove AI-taste phrases, hollow transitions, generic contributions, and unsupported overclaims. |
+| P5 | Contextual cleanup | Tighten empty wording. Keep meaningful hedges and flag unsupported claims for the author. |
 
 P1 always wins. P2 usually beats P3 and P4. Any conflict that changes revision behavior should be recorded in the revision log.
 
@@ -148,6 +151,18 @@ Other things you can ask for:
 | Your lab's style on top | "Also use lab_samples/ as exemplars." |
 | Thesis or dissertation | "Revise chapter 2 of thesis.tex for a PhD in Economics at my university, using the theses in past_theses/." |
 
+### Audit depth and length limits
+
+Single sections default to **lite**. Whole manuscripts, multiple sections and theses default to **full**. Both compare claims with evidence and check the assembled revision. Full saves an argument summary, paragraph outline, claim ledger and terminology sheet. Lite keeps the working notes in context. Reuse the journal rules across papers and rebuild the audit for each manuscript.
+
+- “Run a full argument audit of paper.md without revising or comparing journals.”
+- “Use my approved journal rules and a lite audit to tighten the abstract to 200 words.”
+- “Plan cuts to bring paper.tex under 6,000 words. Show estimated savings without rewriting.”
+
+A length target enables a ranked cut plan. The skill reports any shortfall when further cuts would sacrifice evidence or meaning. Estimated page counts cannot verify a page limit.
+
+The audit design draws on [Camera Ready](https://github.com/alstonlo/camera-ready). It runs without installing that project. To opt into its prose preferences, supply its local writing guide as a static base.
+
 **Theses.** Thesis mode turns on automatically for a thesis or dissertation. The corpus becomes 3-6 recently accepted theses from your program, the unit of revision becomes the chapter, and chapter openings, closings, research questions, and future work are handled as a thesis needs them. For a thesis by publication, the paper chapters are revised against their own target journals.
 
 ---
@@ -160,6 +175,12 @@ Saved next to the manuscript:
 [manuscript_name]_revised/
 ├── dynamic_writing_skill.md
 ├── style_profile.md
+├── argument_summary.md       # full audit
+├── reverse_outline.md        # full audit
+├── claim_ledger.md           # full audit
+├── terminology.md            # full audit
+├── cut_plan.md               # full audit with a length request
+├── verification_report.md    # all revisions
 ├── abstract_revised.tex      # same format as your manuscript
 ├── introduction_revised.tex
 ├── ...
@@ -167,7 +188,7 @@ Saved next to the manuscript:
 └── revision_summary.md
 ```
 
-The revised files keep your manuscript's format (LaTeX stays LaTeX). Each section is checked by `skill/scripts/check_preserved.py`, which flags any citation, reference, math span, footnote, or number that was lost or added.
+The revised files keep your manuscript's format (LaTeX stays LaTeX). Each section is checked by `skill/scripts/check_preserved.py`, which compares counts of recognized citations, references, math spans, footnotes and numbers. The agent separately checks meaning and reports unresolved questions. These judgments need author review.
 
 ---
 

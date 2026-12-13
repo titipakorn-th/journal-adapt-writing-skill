@@ -96,7 +96,9 @@ Do not:
 
 ---
 
-## Anti-Pattern List (always remove)
+## Phrases to review in context
+
+Tighten empty wording only. Keep meaningful qualifications, logical connections and useful venue conventions. Flag overclaims without changing their substance.
 
 ```
 "Our system is highly efficient and scalable."  (without numbers)
